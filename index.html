@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SeaWatch — Sea Pollution Awareness</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="pgbar"><div id="pgfill"></div></div>
+
+<nav>
+  <div class="nlogo" onclick="navTo('home')">
+    <div class="nlogo-icon">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 11 C5 7 8 5 9 8.5 C10 12 13 9 16 5" stroke="white" stroke-width="2.2" stroke-linecap="round" fill="none"/><ellipse cx="9" cy="3.5" rx="2.2" ry="2.2" fill="rgba(255,255,255,0.55)"/></svg>
+    </div>
+    <span class="nlogo-text">Sea<span>Watch</span></span>
+  </div>
+  <div class="nsearch">
+    <span class="nsearch-icon">⌕</span>
+    <input type="text" placeholder="Search topics, terms, data..." id="si" oninput="doSearch(this.value)" autocomplete="off"/>
+  </div>
+  <div class="ntags">
+    <span class="ntag ntag-p" onclick="navTo('types')">🧴 Plastic</span>
+    <span class="ntag ntag-o" onclick="navTo('causes')">🛢 Oil Spill</span>
+    <span class="ntag ntag-m" onclick="navTo('types')">🔬 Microplastics</span>
+    <span class="ntag ntag-c" onclick="navTo('effects')">🌡 Climate</span>
+  </div>
+  <button class="ndtoggle" onclick="toggleDark()">☀ / ☾</button>
+</nav>
+
+<div class="layout">
+<aside id="sb">
+  <div class="sb-sec">Main</div>
+  <div class="sb-lnk active" onclick="navTo('home')"><span class="si">🏠</span>Home Dashboard</div>
+  <div class="sb-lnk" onclick="navTo('types')"><span class="si">🌊</span>Types of Pollution</div>
+  <div class="sb-lnk" onclick="navTo('causes')"><span class="si">⚠️</span>Causes & Sources</div>
+  <div class="sb-lnk" onclick="navTo('effects')"><span class="si">💀</span>Effects on Life</div>
+  <div class="sb-sec">Deep Dive</div>
+  <div class="sb-lnk" onclick="navTo('data')"><span class="si">📊</span>Data & Statistics</div>
+  <div class="sb-lnk" onclick="navTo('casestudies')"><span class="si">📋</span>Case Studies</div>
+  <div class="sb-lnk" onclick="navTo('government')"><span class="si">🏛</span>Gov't & Policies</div>
+  <div class="sb-lnk" onclick="navTo('solutions')"><span class="si">💡</span>Solutions & Tech</div>
+  <div class="sb-sec">Learn</div>
+  <div class="sb-lnk" onclick="navTo('compare')"><span class="si">⚖️</span>Comparisons</div>
+  <div class="sb-lnk" onclick="navTo('interactive')"><span class="si">🎮</span>Interactive Learning<span class="sb-badge">NEW</span></div>
+  <div class="sb-lnk" onclick="navTo('glossary')"><span class="si">📖</span>Glossary</div>
+  <div class="sb-lnk" onclick="navTo('news')"><span class="si">📰</span>Latest News</div>
+  <div class="sb-lnk" onclick="navTo('about')"><span class="si">ℹ️</span>About & Resources</div>
+  <div class="sb-sec">Quick Stats</div>
+  <div class="sb-stat"><strong>8–10M</strong>tons plastic/year into oceans</div>
+  <div class="sb-stat"><strong>700+</strong>marine species affected</div>
+  <div class="sb-stat"><strong>500</strong>ocean dead zones worldwide</div>
+  <div class="sb-stat"><strong>30%</strong>increase in ocean acidity</div>
+</aside>
+
+<main id="mn">
+
+<!-- ───── HOME ───── -->
+<div class="page active" id="page-home">
+  <div style="max-width:920px;margin:0 auto">
+    <div class="hero">
+      <div class="hero-badge">🌊 Environmental Science Platform</div>
+      <h1>Understanding <em>Sea Pollution</em><br>Protecting Our Oceans</h1>
+      <p class="hero-sub">From <span class="tt" data-t="Tiny plastic particles under 5mm in size">microplastics</span> to <span class="tt" data-t="Build-up of toxins in organisms over time">bioaccumulation</span> — explore the science, data, and solutions behind the world's most pressing environmental crisis. Over 8 million tons of plastic enter our oceans every year.</p>
+      <div class="hero-btns">
+        <button class="btn btn-p" onclick="navTo('types')">Explore Pollution Types →</button>
+        <button class="btn btn-o" onclick="navTo('data')">View Data & Stats</button>
+        <button class="btn btn-o" onclick="navTo('interactive')">Take a Quiz 🎮</button>
+      </div>
+    </div>
+
+    <div class="sg">
+      <div class="sc red"><div class="stat-ico">🧴</div><div class="stat-n">8–10M</div><div class="stat-l">Metric tons of plastic entering oceans annually</div></div>
+      <div class="sc teal"><div class="stat-ico">🐟</div><div class="stat-n">700+</div><div class="stat-l">Marine species threatened by plastic pollution</div></div>
+      <div class="sc gold"><div class="stat-ico">💀</div><div class="stat-n">500</div><div class="stat-l">Identified ocean dead zones globally</div></div>
+      <div class="sc blue"><div class="stat-ico">🌡</div><div class="stat-n">26%</div><div class="stat-l">Rise in ocean acidity since industrialization</div></div>
+      <div class="sc purple"><div class="stat-ico">🐋</div><div class="stat-n">1M+</div><div class="stat-l">Seabirds & marine mammals killed by plastic/yr</div></div>
+      <div class="sc green"><div class="stat-ico">♻️</div><div class="stat-n">9%</div><div class="stat-l">Of all plastic ever produced has been recycled</div></div>
+    </div>
+
+    <div class="sec-h"><h2>What is Marine Pollution?</h2><div class="ln"></div></div>
+    <div class="ab" style="margin-bottom:1.75rem">
+      <p><span class="tt" data-t="Contamination of ocean waters by harmful human-generated substances">Marine pollution</span> refers to the contamination of ocean waters, seabeds, and coastal ecosystems by harmful substances. The oceans cover 71% of Earth's surface, produce 50% of Earth's oxygen, and sustain the livelihoods of over 3 billion people — making their protection a matter of both ecological and humanitarian urgency.</p>
+      <p>Pollution enters oceans through multiple vectors: <span class="tt" data-t="Water flow carrying dissolved pollutants across land surfaces">runoff</span>, industrial discharge, maritime transport, and atmospheric deposition. Effects range from visible debris and oil slicks to invisible chemical contamination silently disrupting <span class="tt" data-t="All feeding relationships within an ecosystem, from producers to apex predators">food webs</span> and <span class="tt" data-t="The full suite of benefits that healthy marine ecosystems provide to people">ecosystem services</span> worth trillions of dollars annually.</p>
+    </div>
+    <div class="sec-h"><h2>Explore Topics</h2><div class="ln"></div></div>
+    <div class="cg">
+      <div class="card ic" onclick="navTo('types')"><div class="ci ci-b">🌊</div><h3>Types of Pollution</h3><p>Plastic, chemical, oil, noise, thermal — each with distinct pathways and impacts on marine ecosystems.</p><span class="ctag">6 types covered</span></div>
+      <div class="card ic" onclick="navTo('causes')"><div class="ci ci-r">⚠️</div><h3>Causes & Sources</h3><p>Industrial discharge, agricultural runoff, sewage, shipping — tracing pollutants back to their origins.</p><span class="ctag">Interactive diagram</span></div>
+      <div class="card ic" onclick="navTo('effects')"><div class="ci ci-go">💀</div><h3>Effects on Life</h3><p>Bioaccumulation, entanglement, bleaching, dead zones — from microscopic plankton to human health.</p><span class="ctag">3 domains</span></div>
+      <div class="card ic" onclick="navTo('data')"><div class="ci ci-t">📊</div><h3>Data & Statistics</h3><p>Charts, trend graphs, comparative data, and real-time pollution indicators from global monitoring.</p><span class="ctag">5 charts</span></div>
+      <div class="card ic" onclick="navTo('solutions')"><div class="ci ci-g">💡</div><h3>Solutions & Innovations</h3><p>Ocean cleanup tech, bioplastics, circular economy models, and what individuals can do right now.</p><span class="ctag">Technology + Policy</span></div>
+      <div class="card ic" onclick="navTo('glossary')"><div class="ci ci-pu">📖</div><h3>Full Glossary</h3><p>50+ searchable technical terms with plain-English definitions — perfect for students and researchers.</p><span class="ctag">Searchable</span></div>
+    </div>
+
+    <div class="cb">
+      <h3>📈 Global Plastic Ocean Input — Historical & Projected (Million Metric Tons)</h3>
+      <div class="chart-legend">
+        <span style="display:flex;align-items:center;gap:4px"><span class="cl-dot" style="background:#1a7fa8"></span>Historical data</span>
+        <span style="display:flex;align-items:center;gap:4px"><span class="cl-dot" style="background:#ff6b6b"></span>Projected (no policy change)</span>
+        <span style="display:flex;align-items:center;gap:4px"><span class="cl-dot" style="background:#22c55e"></span>Projected (with interventions)</span>
+      </div>
+      <div style="position:relative;height:240px"><canvas id="c-home1" role="img" aria-label="Line chart of plastic ocean input 1990-2040">Plastic ocean input: growing from ~2M in 1990 to 8.8M in 2020, projected to reach 16M by 2040 without action or 4M with strong interventions.</canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- ───── TYPES ───── -->
+<div class="page" id="page-types">
+  <div style="max-width:860px;margin:0 auto">
+    <div class="sec-h"><h2>🌊 Types of Sea Pollution</h2><div class="ln"></div></div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('types','plastic',this)">🧴 Plastic</div>
+      <div class="tab" onclick="switchTab('types','chemical',this)">⚗️ Chemical</div>
+      <div class="tab" onclick="switchTab('types','oil',this)">🛢 Oil</div>
+      <div class="tab" onclick="switchTab('types','noise',this)">🔊 Noise</div>
+      <div class="tab" onclick="switchTab('types','nutrient',this)">🌿 Nutrient</div>
+    </div>
+    <div class="tab-content active" id="types-plastic">
+      <div class="ab">
+        <h3>Plastic Pollution — The Defining Crisis</h3>
+        <p>Plastic pollution is the most pervasive and visible form of ocean contamination. Since 1950, humanity has produced over 9.1 billion tonnes of plastic; roughly 60% has been discarded to landfill or the environment. With production projected to triple by 2050, plastics represent one of the fastest-growing sources of ocean contamination.</p>
+        <h3>Macroplastics (> 5mm)</h3>
+        <p><span class="tt" data-t="Large plastic items over 5mm — bottles, bags, fishing gear, packaging">Macroplastics</span> are the most visually striking form. They include single-use packaging, abandoned fishing nets (<span class="tt" data-t="Lost, abandoned, or discarded fishing equipment that continues passively catching marine life">ghost gear</span>), and industrial pellets (<span class="tt" data-t="Small pre-production plastic pellets used as raw material in manufacturing">nurdles</span>). Ingestion causes intestinal obstruction, perforation, and starvation in seabirds, sea turtles, and marine mammals.</p>
+        <h3>Microplastics (< 5mm)</h3>
+        <p><span class="tt" data-t="Plastic particles under 5mm originating from larger plastic breakdown or manufactured small">Microplastics</span> originate from three main pathways: (1) physical and photochemical degradation of larger items; (2) synthetic textile washing releasing microfibers; (3) microbeads in personal care products. They have been detected from the summit of Mount Everest to the deepest ocean trenches. Filter feeders (mussels, oysters) concentrate microplastics, providing a direct route into human diets.</p>
+        <h3>Nanoplastics (< 1μm)</h3>
+        <p>The most concerning emerging category. <span class="tt" data-t="Plastic particles smaller than 1 micrometer able to cross cell membranes and enter tissues">Nanoplastics</span> can cross cellular membranes, enter the bloodstream, and accumulate in organs. Recent studies have detected them in human blood, breast milk, placental tissue, and lung tissue — the full health implications remain under urgent investigation.</p>
+        <div class="hl"><strong>Landmark Statistic:</strong> The average human now ingests approximately 5 grams of microplastic per week — equivalent to the weight of a credit card. Annual intake may reach 250g by 2030 without intervention.</div>
+      </div>
+    </div>
+    <div class="tab-content" id="types-chemical">
+      <div class="ab">
+        <h3>Eutrophication</h3>
+        <p><span class="tt" data-t="Over-enrichment of water with nutrients causing algal blooms and oxygen depletion">Eutrophication</span> begins when excess nitrogen and phosphorus from agricultural fertilizers and sewage discharge reach coastal waters. This triggers explosive growth of <span class="tt" data-t="Rapid proliferation of algae, often producing toxins and depleting oxygen when they die">algal blooms</span>. As the bloom dies and decomposes, microbial respiration consumes dissolved oxygen, creating <span class="tt" data-t="Areas where dissolved oxygen drops below 2mg/L — too low to support most marine life">hypoxic zones</span>. The Gulf of Mexico dead zone, fed by Mississippi River agricultural runoff, reaches 22,000 km² seasonally.</p>
+        <h3>Persistent Organic Pollutants (POPs)</h3>
+        <p><span class="tt" data-t="Synthetic chemicals highly resistant to environmental breakdown that accumulate in ecosystems">POPs</span> include polychlorinated biphenyls (PCBs), dioxins, furans, and organochlorine pesticides. They resist photochemical, biological, and chemical degradation — persisting in ocean sediments for decades. Through <span class="tt" data-t="Increasing toxin concentrations at each successive level of the food chain">biomagnification</span>, apex predators accumulate concentrations millions of times higher than ambient seawater.</p>
+        <h3>Heavy Metal Contamination</h3>
+        <p>Mercury, lead, cadmium, arsenic, and chromium enter oceans from mining operations, smelting, coal combustion ash, and e-waste dumping. Mercury undergoes <span class="tt" data-t="Bacterial conversion of inorganic mercury to methylmercury — highly toxic and bioavailable">methylation</span> in anaerobic sediments, converting to the highly bioavailable methylmercury that accumulates in large pelagic fish (tuna, swordfish, shark) consumed by humans.</p>
+        <h3>Pharmaceutical Contamination</h3>
+        <p>Antibiotics, hormones (particularly estrogens from contraceptive pills and hormone therapy), and antidepressants enter waterways through human excretion and improper disposal. <span class="tt" data-t="Synthetic estrogen compounds causing feminization in fish and disrupting reproduction">Synthetic estrogens</span> have caused widespread <span class="tt" data-t="Disruption of the endocrine (hormonal) system causing reproductive and developmental abnormalities">endocrine disruption</span> in freshwater and coastal fish populations, manifesting as feminization of male fish and reduced reproductive success.</p>
+      </div>
+    </div>
+    <div class="tab-content" id="types-oil">
+      <div class="ab">
+        <h3>Oil Spills & Chronic Petroleum Input</h3>
+        <p>While dramatic accidents like Deepwater Horizon dominate headlines, the majority of oil entering oceans comes from chronic sources: routine operational discharges from ships, land-based runoff carrying motor oil and fuel, and natural seepage. Approximately 1.3 million tonnes of oil enter marine environments annually from human activities.</p>
+        <h3>Immediate Effects</h3>
+        <p>Oil forms a <span class="tt" data-t="Thin layer of oil on water surface blocking oxygen exchange and sunlight penetration">surface slick</span> impeding gas exchange and reducing photosynthesis in phytoplankton. It coats seabirds, destroying the <span class="tt" data-t="Waterproofing and insulating properties of bird feathers preventing hypothermia">thermoregulatory function</span> of feathers. Ingestion and gill fouling kill fish and invertebrates. Coral reef systems can be smothered by heavy fractions settling on the seabed.</p>
+        <h3>Long-Term Persistence</h3>
+        <p>Heavy oil fractions persist in sediments for decades. Studies of Prince William Sound following the 1989 Exxon Valdez spill found residual oil in subtidal sediments 30+ years later, continuing to leach polycyclic aromatic hydrocarbons (<span class="tt" data-t="Organic compounds with multiple benzene rings, highly carcinogenic and persistent in environment">PAHs</span>) toxic to developing fish embryos and invertebrate larvae.</p>
+        <h3>Chemical Dispersants</h3>
+        <p>Corexit and similar chemical <span class="tt" data-t="Chemicals that break oil into smaller droplets increasing surface area for microbial degradation but potentially increasing water-column toxicity">dispersants</span> reduce surface oil visibility but may increase bioavailability of toxic components in the water column. Their use remains controversial, with studies suggesting higher combined toxicity than oil alone in some scenarios.</p>
+      </div>
+    </div>
+    <div class="tab-content" id="types-noise">
+      <div class="ab">
+        <h3>Anthropogenic Ocean Noise</h3>
+        <p>The ocean, once thought silent, is a rich acoustic environment. Marine mammals, fish, and invertebrates rely on sound for communication, navigation, prey detection, and reproduction. Anthropogenic noise has increased ocean ambient noise levels by 32 decibels over the past 50 years — a 1,000-fold increase in acoustic intensity.</p>
+        <h3>Shipping Noise</h3>
+        <p>Commercial shipping's low-frequency propeller noise (10–200 Hz) overlaps directly with the communication frequencies of large baleen whales (blue, fin, humpback). Chronic masking impairs communication ranges from hundreds to potentially thousands of kilometres, reducing effective habitat and potentially disrupting mating success.</p>
+        <h3>Military & Survey Sonar</h3>
+        <p>Mid-frequency active <span class="tt" data-t="Sound Navigation and Ranging — using acoustic pulses to detect objects underwater">sonar</span> (1–10 kHz) used in naval exercises and <span class="tt" data-t="Acoustic technique used in submarine surveys producing intense sound pulses every 10-15 seconds">seismic airguns</span> used in oil and gas surveys produce intense sounds linked to mass cetacean strandings. Beaked whales appear particularly vulnerable, likely due to depth-related physiological responses triggered by rapid surfacing after acoustic disturbance.</p>
+        <div class="hl"><strong>Scale:</strong> A single seismic survey airgun array produces sounds audible to whales across an entire ocean basin. The Atlantic Ocean receives airgun noise from surveys operating simultaneously across hundreds of thousands of square kilometres.</div>
+      </div>
+    </div>
+    <div class="tab-content" id="types-nutrient">
+      <div class="ab">
+        <h3>Nutrient Pollution & Sewage Discharge</h3>
+        <p>Nutrient pollution — excess nitrogen and phosphorus — is arguably the most widespread form of ocean contamination by geographic extent, affecting every major coastal ecosystem on Earth. Sources include: agricultural fertilizers (~70% of global N/P), animal waste, urban sewage (treated and untreated), and atmospheric nitrogen deposition from fossil fuel combustion.</p>
+        <h3>Dead Zones: Scale & Distribution</h3>
+        <p>Hypoxic dead zones now number over 500 globally, up from ~150 in the 1990s — a 233% increase in three decades. They predominantly cluster at the mouths of major agricultural river systems: the Mississippi (Gulf of Mexico), the Rhine/Elbe (North Sea), the Yangtze (East China Sea), and the Brahmaputra (Bay of Bengal). Recovering dead zones is possible — the Black Sea dead zone largely recovered after post-Soviet-era fertilizer use collapsed.</p>
+        <h3>Harmful Algal Blooms (HABs)</h3>
+        <p><span class="tt" data-t="Dense algal growth events that may produce toxins harmful to marine life and humans">HABs</span> produce <span class="tt" data-t="Toxins produced by harmful algal blooms contaminating shellfish consumed by humans">shellfish toxins</span> (saxitoxins, brevetoxins, domoic acid) that bioaccumulate in filter feeders. Human consumption of contaminated shellfish causes paralytic, neurotoxic, and amnesic shellfish poisoning. HAB frequency and geographic range are expanding with warming ocean temperatures and increasing nutrient loads.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ───── CAUSES ───── -->
+<div class="page" id="page-causes">
+  <div style="max-width:860px;margin:0 auto">
+    <div class="sec-h"><h2>⚠️ Causes & Sources</h2><div class="ln"></div></div>
+    <p style="font-size:13.5px;color:var(--text2);margin-bottom:1.2rem">Click a pollution source to learn more about its pathway and contribution to ocean contamination.</p>
+    <div class="src-diagram">
+      <div class="src-node selected" onclick="selectSrc(this,'industry')"><span class="src-icon">🏭</span><div class="src-name">Industry</div><div class="src-pct">21% of inputs</div></div>
+      <div class="src-node" onclick="selectSrc(this,'agri')"><span class="src-icon">🌾</span><div class="src-name">Agriculture</div><div class="src-pct">32% of inputs</div></div>
+      <div class="src-node" onclick="selectSrc(this,'sewage')"><span class="src-icon">🚿</span><div class="src-name">Sewage</div><div class="src-pct">18% of inputs</div></div>
+      <div class="src-node" onclick="selectSrc(this,'shipping')"><span class="src-icon">🚢</span><div class="src-name">Shipping</div><div class="src-pct">12% of inputs</div></div>
+      <div class="src-node" onclick="selectSrc(this,'urban')"><span class="src-icon">🏙</span><div class="src-name">Urban Runoff</div><div class="src-pct">11% of inputs</div></div>
+      <div class="src-node" onclick="selectSrc(this,'atmos')"><span class="src-icon">🌬</span><div class="src-name">Atmospheric</div><div class="src-pct">6% of inputs</div></div>
+    </div>
+    <div class="src-info" id="src-info">
+      <strong>Industrial Discharge:</strong> Factories release heavy metals (mercury, cadmium, lead), solvents, acids, and persistent organic pollutants directly into rivers or coastal waters. Textile dyeing alone is responsible for 20% of global water pollution by toxic chemicals. Key industries: electronics manufacturing, tanning, paper production, petrochemicals, and pharmaceuticals.
+    </div>
+
+    <div class="ab">
+      <h2>The 80/20 Rule of Ocean Pollution</h2>
+      <p>Approximately 80% of marine pollution originates from land-based sources, while 20% comes from ocean-based activities. This has profound implications for policy — solutions must primarily address terrestrial waste management, agricultural practices, and industrial discharge rather than focusing exclusively on maritime regulation.</p>
+      <h2>River Systems as Pollution Highways</h2>
+      <p>A landmark 2017 study found that just 10 rivers — 8 in Asia, 2 in Africa — carry between 88–95% of all river-borne plastic to the ocean. The Yangtze, Indus, Yellow, Hai, Nile, Ganges, Pearl, Amur, Niger, and Mekong are the primary conduits. This concentration points toward high-impact intervention opportunities at key river mouths.</p>
+      <div class="hl"><strong>The "Waste Mismanagement" Driver:</strong> Countries with rapidly growing economies, weak waste infrastructure, and high plastic consumption generate the highest ocean plastic inputs — not absolute wealth or population alone. Improving waste collection infrastructure in these regions is one of the highest-impact interventions available.</div>
+    </div>
+    <div class="ab">
+      <h2>Pathways to the Ocean</h2>
+    </div>
+    <div>
+      <div class="ei"><div class="expand-hd" onclick="xpand(this)">🏭 Industrial → Waterway → Estuary → Ocean <span class="chev">▼</span></div><div class="expand-bd"><p>Industrial effluent discharged into rivers carries dissolved metals, organic solvents, and thermal pollution hundreds of kilometers. Estuaries — typically the most biologically productive coastal zones — act as accumulation points. Pollutants adsorb to estuarine sediments, forming a long-term reservoir that slowly releases contamination for decades after the source is controlled.</p></div></div>
+      <div class="ei"><div class="expand-hd" onclick="xpand(this)">🌾 Agricultural → Groundwater → Coastal Aquifer Discharge <span class="chev">▼</span></div><div class="expand-bd"><p>Fertilizers applied to farmland leach through soil into groundwater aquifers. Submarine groundwater discharge (SGD) releases this nutrient-laden groundwater directly onto the seafloor at rates that can equal or exceed river input in some coastal zones. This largely invisible pathway sustains <span class="tt" data-t="Excessive algal growth caused by nutrient enrichment">eutrophication</span> even when surface runoff controls are in place.</p></div></div>
+      <div class="ei"><div class="expand-hd" onclick="xpand(this)">🏙 Urban Storm Drains → Combined Sewer Overflows <span class="chev">▼</span></div><div class="expand-bd"><p>Urban impervious surfaces concentrate rainfall into storm drains carrying tire rubber particles, motor oil, road runoff microplastics, and heavy metals. In cities with combined sewer systems (storm and sewage sharing pipes), heavy rainfall overwhelms treatment capacity, triggering Combined Sewer Overflows (CSOs) that discharge raw sewage directly into waterways — a problem affecting even wealthy cities in North America and Europe.</p></div></div>
+      <div class="ei"><div class="expand-hd" onclick="xpand(this)">🌬 Atmospheric Deposition — The Invisible Pathway <span class="chev">▼</span></div><div class="expand-bd"><p>Microplastics and chemical pollutants become aerosolized and travel globally via atmospheric circulation. Microplastics have been detected in Arctic sea ice, Pyrenean mountain snow, and mid-Pacific surface waters far from any human source. Mercury released by coal combustion deposits across oceanic regions thousands of kilometres from power plants. The atmosphere is now recognized as a major — and underregulated — ocean pollution vector.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ───── EFFECTS ───── -->
+<div class="page" id="page-effects">
+  <div style="max-width:860px;margin:0 auto">
+    <div class="sec-h"><h2>💀 Effects on Marine Life, Humans & Environment</h2><div class="ln"></div></div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('effects','marine',this)">🐬 Marine Life</div>
+      <div class="tab" onclick="switchTab('effects','human',this)">🧬 Human Health</div>
+      <div class="tab" onclick="switchTab('effects','env',this)">🌍 Environment</div>
+    </div>
+    <div class="tab-content active" id="effects-marine">
+      <div class="ab">
+        <h3>Bioaccumulation & Biomagnification</h3>
+        <p><span class="tt" data-t="Progressive accumulation of toxins in tissues faster than they can be eliminated">Bioaccumulation</span> occurs when organisms absorb pollutants (PCBs, methylmercury, DDT) faster than metabolic processes can detoxify or excrete them. As these organisms are consumed, toxins concentrate: <span class="tt" data-t="Amplification of toxin concentration at each successive trophic level — top predators carry highest burden">biomagnification</span> can increase concentrations 10 million-fold from seawater to apex predators.</p>
+        <h3>Physical Entanglement</h3>
+        <p>At least 344 marine species are documented victims of <span class="tt" data-t="Animals becoming trapped, wrapped, or constricted by plastic debris or lost fishing gear">entanglement</span>. <span class="tt" data-t="Fishing nets, lines, and gear abandoned, lost, or discarded at sea — continue catching wildlife for decades">Ghost gear</span> (abandoned fishing equipment) is estimated to trap and kill approximately 136,000 seals, sea lions, and large whales annually, plus uncounted millions of fish and seabirds.</p>
+        <h3>Coral Reef Decline</h3>
+        <p><span class="tt" data-t="Stress response in corals causing expulsion of symbiotic algae, turning white and weakening the reef">Coral bleaching</span> is driven by multiple pollutant stressors: thermal stress, nutrient enrichment, sedimentation, and direct chemical toxicity. Chemical sunscreen compound <span class="tt" data-t="UV-filtering chemical in sunscreens shown to cause coral bleaching, disrupt DNA, and cause skeletal deformities at low concentrations">oxybenzone</span> causes bleaching, DNA damage, and skeletal deformities at concentrations as low as 62 parts per trillion.</p>
+        <h3>Reproductive Disruption</h3>
+        <p>BPA (bisphenol-A) and phthalates from plastics act as <span class="tt" data-t="Chemicals mimicking or blocking hormones, disrupting normal reproductive development and function">endocrine disruptors</span>, causing feminization of male fish, reduced sperm counts, and altered development in many marine species. These effects can persist across generations through <span class="tt" data-t="Heritable changes in gene expression not involving DNA sequence changes">epigenetic</span> mechanisms.</p>
+        <div class="wn"><strong>Critical Finding:</strong> Over 90% of seabirds globally now have plastic in their stomachs. The number was 5% in 1960. Plastic causes false satiation — birds feel full but starve to death. Chicks fed plastic fragments by parents show dramatically reduced survival rates.</div>
+      </div>
+      <div class="sec-h" style="margin-top:1rem"><h2>Species Impact Levels</h2><div class="ln"></div></div>
+      <div class="im-wrap">
+        <div class="im-row"><div class="im-label">Sea Turtles</div><div class="im-bar-bg"><div class="im-bar" style="width:94%;background:#ff6b6b"></div></div><div class="im-val">94%</div></div>
+        <div class="im-row"><div class="im-label">Seabirds</div><div class="im-bar-bg"><div class="im-bar" style="width:90%;background:#ff9f40"></div></div><div class="im-val">90%</div></div>
+        <div class="im-row"><div class="im-label">Marine Mammals</div><div class="im-bar-bg"><div class="im-bar" style="width:52%;background:#ffd166"></div></div><div class="im-val">52%</div></div>
+        <div class="im-row"><div class="im-label">Commercial Fish Species</div><div class="im-bar-bg"><div class="im-bar" style="width:67%;background:#0abfbc"></div></div><div class="im-val">67%</div></div>
+        <div class="im-row"><div class="im-label">Coral Reef Species</div><div class="im-bar-bg"><div class="im-bar" style="width:80%;background:#1a7fa8"></div></div><div class="im-val">80%</div></div>
+        <div class="im-row"><div class="im-label">Deep-Sea Species</div><div class="im-bar-bg"><div class="im-bar" style="width:38%;background:#8b5cf6"></div></div><div class="im-val">38%</div></div>
+      </div>
+      <p style="font-size:11.5px;color:var(--text3);margin-top:-0.5rem">% of species in each group with documented pollution interaction (plastic, chemical, or oil)</p>
+    </div>
+    <div class="tab-content" id="effects-human">
+      <div class="ab">
+        <h3>Seafood Chain Contamination</h3>
+        <p>Mercury in large pelagic fish (tuna, swordfish, king mackerel), PCBs in farmed Atlantic salmon, <span class="tt" data-t="Poisoning from algal toxins accumulated in shellfish — can cause paralysis, memory loss, or neurological damage">shellfish toxins</span> in oysters and mussels, and microplastics in all seafood categories present escalating human health risks for the 3.3 billion people relying on seafood as their primary protein source.</p>
+        <h3>Mercury & Neurological Damage</h3>
+        <p>Methylmercury is a potent <span class="tt" data-t="Toxic substance specifically damaging the nervous system">neurotoxin</span> that readily crosses the blood-brain barrier and placenta. Prenatal exposure — even at levels previously considered safe — causes measurable reductions in IQ, fine motor control, and language development. High fish consumption during pregnancy remains a major route of exposure in coastal populations.</p>
+        <h3>Microplastics in the Human Body</h3>
+        <p>Microplastics have now been detected in human blood (2022), lung tissue (2022), breast milk (2022), placental tissue (2020), and stool (2018). Particles carry surface-adsorbed chemicals (pesticides, heavy metals, plasticizers) directly into tissues. Nanoplastics — the smallest fraction — can cross cellular membranes and potentially enter the nucleus. Long-term health effects are urgently under investigation.</p>
+        <h3>Economic Consequences</h3>
+        <p>Marine pollution costs an estimated $13 billion annually in direct economic damages globally. Coral reef degradation threatens $375 billion in annual goods and services. Contaminated fisheries force closures affecting tens of millions of livelihoods. Medical costs from pollution-related illness in coastal populations add a further unquantified burden largely borne by developing nations.</p>
+      </div>
+    </div>
+    <div class="tab-content" id="effects-env">
+      <div class="ab">
+        <h3>Ocean Dead Zones</h3>
+        <p>Hypoxic <span class="tt" data-t="Ocean zones with dissolved oxygen below 2mg/L — insufficient to support most aerobic marine life">dead zones</span> have expanded from approximately 150 in the 1990s to over 500 today. The largest — the Gulf of Mexico dead zone — reaches 22,000 km² at peak (August), driven by nitrogen discharged by the Mississippi River from Midwest agriculture. The Baltic Sea contains the world's largest permanent dead zone at approximately 70,000 km².</p>
+        <h3>Ocean Acidification</h3>
+        <p>Oceans absorb approximately 30% of anthropogenic CO₂ emissions — about 22 million tonnes per day. The resulting <span class="tt" data-t="Formation of carbonic acid when CO₂ dissolves in seawater, reducing ocean pH">carbonic acid formation</span> has reduced average ocean pH from 8.21 to 8.10 since 1850 — a 26% increase in acidity. By 2100 under high-emission scenarios, pH could fall to 7.7, dissolving the calcium carbonate structures of corals, oysters, mussels, pteropods, and other <span class="tt" data-t="Organisms forming calcium carbonate shells or skeletons, highly vulnerable to acidification">calcifying organisms</span>.</p>
+        <h3>Climate Feedback Loops</h3>
+        <p>Marine pollution interacts with climate change in amplifying feedback loops: oil slicks reduce ocean albedo (reflectivity), absorbing more heat; chemical contamination weakens <span class="tt" data-t="Marine phytoplankton responsible for 50% of global oxygen production and significant carbon sequestration">phytoplankton</span> communities that drive carbon sequestration; plastic debris in the surface microlayer disrupts air-sea gas exchange critical for CO₂ and oxygen cycling.</p>
+        <h3>Seagrass & Mangrove Loss</h3>
+        <p>Coastal habitat destruction from pollution and development has eliminated approximately 35% of mangrove forests and 29% of seagrass meadows since the 1970s. These ecosystems store carbon at rates 3–5× higher than terrestrial forests, making their destruction a significant climate forcing factor beyond their ecological role as nursery habitats and coastal protection infrastructure.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ───── DATA ───── -->
+<div class="page" id="page-data">
+  <div style="max-width:900px;margin:0 auto">
+    <div class="sec-h"><h2>📊 Data & Statistics</h2><div class="ln"></div></div>
+    <div class="sg">
+      <div class="sc red"><div class="stat-n">9.1B</div><div class="stat-l">Tonnes of plastic produced since 1950</div></div>
+      <div class="sc teal"><div class="stat-n">91%</div><div class="stat-l">Of plastic NEVER recycled — landfill or environment</div></div>
+      <div class="sc gold"><div class="stat-n">$13B</div><div class="stat-l">Annual economic cost of marine plastic pollution</div></div>
+      <div class="sc blue"><div class="stat-n">80%</div><div class="stat-l">Of ocean pollution from land-based sources</div></div>
+    </div>
+
+    <div class="cb">
+      <h3>🌡 Ocean pH Change Since Pre-Industrial Era (Acidification)</h3>
+      <div class="chart-legend">
+        <span style="display:flex;align-items:center;gap:4px"><span class="cl-dot" style="background:#1a7fa8"></span>Ocean pH (measured)</span>
+        <span style="display:flex;align-items:center;gap:4px"><span class="cl-dot" style="background:#ff6b6b;opacity:0.7"></span>Projected pH (RCP 8.5)</span>
+      </div>
+      <div style="position:relative;height:220px"><canvas id="c-acid" role="img" aria-label="Line chart of ocean pH decline from 8.21 in 1850 to 8.10 today, projected to fall to 7.7 by 2100">Ocean pH: 8.21 in 1850, 8.10 in 2020, projected 7.7 by 2100 under high emissions.</canvas></div>
+    </div>
+
+    <div class="cb">
+      <h3>🗺 Ocean Dead Zone Growth (Count Worldwide)</h3>
+      <div class="chart-legend">
+        <span style="display:flex;align-items:center;gap:4px"><span class="cl-dot" style="background:#ff6b6b"></span>Documented dead zones</span>
+      </div>
+      <div style="position:relative;height:200px"><canvas id="c-dead" role="img" aria-label="Bar chart of ocean dead zone growth from 42 in 1960 to 500+ in 2020">Dead zones: 42 (1960), 87 (1970), 143 (1980), 195 (1990), 305 (2000), 412 (2010), 504 (2020).</canvas></div>
+    </div>
+
+    <div class="cb">
+      <h3>♻️ Global Plastic Fate — Where Does It Go?</h3>
+      <div class="chart-legend">
+        <span style="display:flex;align-items:center;gap:4px"><span class="cl-dot" style="background:#ff6b6b"></span>Landfill 49%</span>
+        <span style="display:flex;align-items:center;gap:4px"><span class="cl-dot" style="background:#ffd166"></span>Environment 22%</span>
+        <span style="display:flex;align-items:center;gap:4px"><span class="cl-dot" style="background:#1a7fa8"></span>Incinerated 20%</span>
+        <span style="display:flex;align-items:center;gap:4px"><span class="cl-dot" style="background:#22c55e"></span>Recycled 9%</span>
+      </div>
+      <div style="position:relative;height:220px"><canvas id="c-fate" role="img" aria-label="Pie chart of global plastic fate: 49% landfill, 22% environment, 20% incinerated, 9% recycled">Plastic fate: 49% landfill, 22% environment, 20% incinerated, 9% recycled.</canvas></div>
+    </div>
+
+    <div class="cb">
+      <h3>🌊 Top 10 Most Polluted Ocean Regions — Pollution Index</h3>
+      <div class="chart-legend">
+        <span style="display:flex;align-items:center;gap:4px"><span class="cl-dot" style="background:#0abfbc"></span>Composite pollution index (plastic + chemical + oil)</span>
+      </div>
+      <div style="position:relative;height:300px"><canvas id="c-regions" role="img" aria-label="Horizontal bar chart of most polluted ocean regions by composite pollution index">Most polluted: South China Sea, East China Sea, Mediterranean, Caribbean, Gulf of Mexico, North Atlantic Gyre, Bay of Bengal, Baltic Sea, Indonesian Seas, Gulf of Guinea.</canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- ───── CASE STUDIES ───── -->
+<div class="page" id="page-casestudies">
+  <div style="max-width:860px;margin:0 auto">
+    <div class="sec-h"><h2>📋 Case Studies</h2><div class="ln"></div></div>
+    <div class="case-c">
+      <div class="case-hd"><div style="font-size:10px;color:rgba(74,217,225,0.65);margin-bottom:3px">ONGOING · PACIFIC OCEAN</div><h3>The Great Pacific Garbage Patch</h3><div class="case-meta">Discovered 1997 by Capt. Charles Moore · North Pacific Subtropical Gyre · Still growing</div></div>
+      <div class="case-bd"><p>The <span class="tt" data-t="Massive plastic accumulation zone concentrated by circular ocean currents in the Pacific">GPGP</span> covers ~1.6 million km² — three times France. It contains ~80,000 metric tons of plastic, of which 46% is abandoned fishing nets. It is not a solid island but a high-concentration zone of micro and macroplastics concentrated by the <span class="tt" data-t="Circular system of ocean currents driven by wind and Earth's rotation">North Pacific Subtropical Gyre</span>.</p><p>The Ocean Cleanup Project's System 002 "Jenny" extracted over 200 tonnes before being retired. System 03, launched in 2023, is capable of extracting 10× more plastic per deployment. Their Interceptor programme targets rivers — the source — preventing plastic from ever reaching open ocean.</p><div class="chips"><span class="chip ch-r">80,000 MT plastic</span><span class="chip ch-g">1.6M km² area</span><span class="chip ch-b">3× size of France</span></div></div>
+    </div>
+    <div class="case-c">
+      <div class="case-hd"><div style="font-size:10px;color:rgba(255,107,107,0.65);margin-bottom:3px">HISTORIC DISASTER · GULF OF MEXICO</div><h3>Deepwater Horizon Oil Spill (2010)</h3><div class="case-meta">April 20, 2010 · BP Macondo Well · 87 days uncontrolled</div></div>
+      <div class="case-bd"><p>The largest accidental marine oil spill in history. An explosion on the BP Deepwater Horizon rig killed 11 workers and triggered a <span class="tt" data-t="Uncontrolled flow of oil from a damaged wellhead on the seafloor">subsea blowout</span> at 1,500m depth releasing 4.9 million barrels of crude oil before the well was capped.</p><p>Impacts included contamination of 1,773 km of Gulf coastline, death of ~82,000 birds, 6,000 sea turtles, and 25,900 marine mammals. Application of 7 million liters of Corexit dispersant remains controversial. BP's total liabilities exceeded $65 billion. Long-term monitoring shows persistent cardiovascular and endocrine disruption in Gulf dolphins 14 years later.</p><div class="chips"><span class="chip ch-r">4.9M barrels</span><span class="chip ch-g">$65B liability</span><span class="chip ch-b">1,773 km coastline</span></div></div>
+    </div>
+    <div class="case-c">
+      <div class="case-hd"><div style="font-size:10px;color:rgba(255,209,102,0.65);margin-bottom:3px">ONGOING CRISIS · CORAL SEA, AUSTRALIA</div><h3>Great Barrier Reef Mass Bleaching</h3><div class="case-meta">1998, 2002, 2016, 2017, 2020, 2022 · 6 events in 25 years</div></div>
+      <div class="case-bd"><p>The GBR has lost over 50% of its coral cover since 1995. Thermal stress from climate change is the primary driver, but local water quality degradation from Queensland sugarcane and cattle farming amplifies bleaching severity and impairs recovery. The 2024 bleaching event was the most extensive on record, with 73% of surveyed reefs showing heat stress.</p><p>At current trajectories, 99% of coral reefs worldwide will experience annual bleaching by 2043. Proposed interventions include assisted evolution of heat-resistant coral strains, cloud brightening to reduce local sea surface temperatures, and reef shading with temporary structures.</p><div class="chips"><span class="chip ch-r">50%+ coral lost</span><span class="chip ch-g">6 bleaching events</span><span class="chip ch-b">2,300km reef</span></div></div>
+    </div>
+    <div class="case-c">
+      <div class="case-hd"><div style="font-size:10px;color:rgba(74,217,225,0.65);margin-bottom:3px">HISTORICAL TRAGEDY · JAPAN</div><h3>Minamata Disease (1956–1968)</h3><div class="case-meta">Minamata Bay, Kumamoto Prefecture · Chisso Corporation methylmercury discharge</div></div>
+      <div class="case-bd"><p>The Chisso chemical plant discharged methylmercury-containing wastewater into Minamata Bay from 1932 to 1968. Mercury <span class="tt" data-t="Amplification of toxin through food chain — fish eat contaminated plankton, humans eat contaminated fish">biomagnified</span> through the marine food chain to catastrophic levels in fish and shellfish consumed by local communities.</p><p>Symptoms included severe neurological damage, sensory loss, muscle weakness, psychosis, and birth defects. Official death toll exceeded 2,000; an estimated 50,000+ were affected. Minamata became the defining case study in industrial marine pollution, directly inspiring the 2013 Minamata Convention on Mercury — a binding international treaty signed by 140+ nations.</p><div class="chips"><span class="chip ch-r">2,000+ deaths</span><span class="chip ch-g">50,000 affected</span><span class="chip ch-b">Led to global treaty</span></div></div>
+    </div>
+    <div class="case-c">
+      <div class="case-hd"><div style="font-size:10px;color:rgba(139,92,246,0.65);margin-bottom:3px">REGIONAL RECOVERY · EUROPE</div><h3>Baltic Sea Dead Zone Recovery (1990s)</h3><div class="case-meta">Baltic Sea · Post-Soviet agricultural collapse triggered partial recovery</div></div>
+      <div class="case-bd"><p>The Baltic Sea contains the world's largest permanent hypoxic dead zone. However, following the collapse of the Soviet Union, fertilizer application across Baltic watershed countries fell dramatically — leading to measurable improvements in oxygen levels in some zones through the 1990s. This natural experiment proved that dead zones can recover when nutrient inputs are reduced, providing evidence for the effectiveness of agricultural pollution controls.</p><p>The HELCOM Baltic Sea Action Plan (2007) set binding nutrient reduction targets for all nine Baltic states. Progress has been uneven but demonstrates that coordinated multilateral action on agricultural runoff is achievable.</p><div class="chips"><span class="chip ch-r">70,000km² dead zone</span><span class="chip ch-g">Partial recovery demonstrated</span><span class="chip ch-b">HELCOM treaty model</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ───── GOVERNMENT ───── -->
+<div class="page" id="page-government">
+  <div style="max-width:860px;margin:0 auto">
+    <div class="sec-h"><h2>🏛 Government Actions & Global Policies</h2><div class="ln"></div></div>
+    <div class="tl">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1954</div><div class="tl-title">International Convention for Prevention of Pollution of Sea by Oil</div><div class="tl-b">First international treaty targeting marine oil pollution from ships. Signed by 32 nations — established the framework for maritime environmental governance.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1972</div><div class="tl-title">London Convention on Ocean Dumping</div><div class="tl-b">Prohibits dumping radioactive waste, chemical weapons, and high-level industrial waste at sea. Now has 87 contracting parties. Its 1996 Protocol established a "reverse list" permitting only specifically approved materials for sea disposal.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1973/1978</div><div class="tl-title">MARPOL Convention (International Maritime Organization)</div><div class="tl-b">The primary global treaty preventing pollution from ships. 6 annexes cover oil, noxious chemicals, garbage, sewage, air emissions, and hazardous cargo. The 2020 IMO Sulphur Cap limits bunker fuel sulphur from 3.5% to 0.5%, dramatically reducing acid deposition.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1982</div><div class="tl-title">UNCLOS — The "Constitution of the Oceans"</div><div class="tl-b">United Nations Convention on the Law of the Sea. 168 state parties. Establishes EEZs, freedom of navigation, and crucially, Article 192: nations have an obligation to protect and preserve the marine environment.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2013</div><div class="tl-title">Minamata Convention on Mercury</div><div class="tl-b">Binding global treaty to protect human health and the environment from anthropogenic mercury releases. Controls mercury mining, trade, products, and industrial processes. 144 parties as of 2024.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2019</div><div class="tl-title">EU Single-Use Plastics Directive</div><div class="tl-b">Bans 10 most common single-use plastic items found on EU beaches. Introduces Extended Producer Responsibility for fishing gear. Requires 77% of plastic bottles to be collected for recycling by 2025.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2022</div><div class="tl-title">UN Plastics Treaty Resolution (UNEA-5)</div><div class="tl-b">UNEA Resolution 5/14 mandates development of a legally binding global plastics treaty covering full lifecycle — from production reduction to waste management. Negotiations ongoing through INC sessions.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2023</div><div class="tl-title">BBNJ High Seas Treaty</div><div class="tl-b">Historic agreement protecting marine biodiversity in areas beyond national jurisdiction (60% of global ocean). Establishes marine protected areas toward the 30×30 goal: protect 30% of land and ocean by 2030.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ───── SOLUTIONS ───── -->
+<div class="page" id="page-solutions">
+  <div style="max-width:860px;margin:0 auto">
+    <div class="sec-h"><h2>💡 Solutions & Innovations</h2><div class="ln"></div></div>
+    <div class="cg">
+      <div class="card ic"><div class="ci ci-t">🤖</div><h3>The Ocean Cleanup</h3><p>Passive collection systems using ocean currents to concentrate and extract GPGP plastic. System 03 can extract 10× more than predecessors. Interceptor boats target river source points.</p><span class="ctag">Technology</span></div>
+      <div class="card ic"><div class="ci ci-g">🌿</div><h3>Seaweed Packaging</h3><p>Notpla (formerly Ooho) produces edible, biodegradable seaweed capsules. Carbon-negative, dissolves in water, non-toxic to marine life. Used at London Marathon, festivals, and fast food.</p><span class="ctag">Bioplastics</span></div>
+      <div class="card ic"><div class="ci ci-b">🧬</div><h3>Plastic-Eating Enzymes</h3><p>PETase enzymes (and engineered FAST-PETase) break down PET plastic at room temperature within days vs centuries. Potential for industrial-scale enzymatic plastic recycling.</p><span class="ctag">Biotech</span></div>
+      <div class="card ic"><div class="ci ci-pu">🛸</div><h3>AI Pollution Monitoring</h3><p>Satellite ML systems map debris accumulation zones and route cleanup operations. Acoustic AI monitors noise pollution, routing commercial shipping away from critical cetacean habitats.</p><span class="ctag">AI / Remote Sensing</span></div>
+      <div class="card ic"><div class="ci ci-go">🔄</div><h3>Circular Economy</h3><p>Designing products for reuse, repair, and recycling from the outset. Ellen MacArthur Foundation estimates circular economy could cut virgin plastic production 80% by 2040.</p><span class="ctag">Policy + Design</span></div>
+      <div class="card ic"><div class="ci ci-r">🐚</div><h3>Coral Restoration</h3><p>Assisted evolution of heat-resistant coral strains. Coral gardening nurseries. Biorock technology using low-voltage electrical currents to accelerate calcium carbonate deposition on artificial reef structures.</p><span class="ctag">Restoration</span></div>
+    </div>
+    <div class="sec-h"><h2>Individual Actions — Impact Calculator</h2><div class="ln"></div></div>
+    <div class="nc" style="padding:1.4rem">
+      <p style="font-size:13.5px;color:var(--text2);margin-bottom:1rem">Adjust your habits to see estimated annual plastic reduction:</p>
+      <div id="calc-rows"></div>
+      <div style="margin-top:1.1rem;padding:1rem;background:rgba(10,191,188,0.07);border-radius:9px;display:flex;align-items:center;gap:1rem">
+        <div>
+          <div style="font-size:11.5px;color:var(--text3);margin-bottom:3px">Your estimated annual plastic reduction</div>
+          <div style="font-family:'Playfair Display',serif;font-size:28px;color:var(--teal)" id="calc-total">0g</div>
+        </div>
+        <div style="font-size:12.5px;color:var(--text3);line-height:1.55" id="calc-equiv">Start selecting habits above to see your impact.</div>
+      </div>
+    </div>
+    <div class="wn" style="margin-top:1.4rem"><strong>System Perspective:</strong> Without systemic policy change, individual action alone is insufficient. Plastic pollution is projected to double by 2040 under business-as-usual scenarios. Policy, EPR legislation, and industrial redesign are required to address pollution at scale.</div>
+  </div>
+</div>
+
+<!-- ───── COMPARE ───── -->
+<div class="page" id="page-compare">
+  <div style="max-width:920px;margin:0 auto">
+    <div class="sec-h"><h2>⚖️ Comparisons & Analysis</h2><div class="ln"></div></div>
+    <div class="cb"><h3>🌍 Pollution Type Comparison — Severity, Persistence & Reach</h3>
+    <div class="cmp-wrap">
+    <table class="cmp">
+      <tr><th>Pollution Type</th><th>Primary Source</th><th>Persistence</th><th>Geographic Reach</th><th>Severity</th><th>Reversibility</th></tr>
+      <tr><td class="compare-cell">Plastic Debris</td><td class="compare-cell">Consumer waste, packaging</td><td class="compare-cell"><span class="cbadge cb-r">Centuries</span></td><td class="compare-cell">Global ocean-wide</td><td class="compare-cell"><span class="cbadge cb-r">Critical</span></td><td class="compare-cell"><span class="cbadge cb-y">Partial</span></td></tr>
+      <tr><td class="compare-cell">Microplastics</td><td class="compare-cell">Plastic degradation, textiles</td><td class="compare-cell"><span class="cbadge cb-r">Permanent</span></td><td class="compare-cell">Everywhere incl. deep sea</td><td class="compare-cell"><span class="cbadge cb-r">Critical</span></td><td class="compare-cell"><span class="cbadge cb-r">Irreversible</span></td></tr>
+      <tr><td class="compare-cell">Chemical/POPs</td><td class="compare-cell">Industry, agriculture</td><td class="compare-cell"><span class="cbadge cb-r">Decades–centuries</span></td><td class="compare-cell">Global food chain</td><td class="compare-cell"><span class="cbadge cb-r">Severe</span></td><td class="compare-cell"><span class="cbadge cb-y">Very slow</span></td></tr>
+      <tr><td class="compare-cell">Oil Spills</td><td class="compare-cell">Shipping, drilling</td><td class="compare-cell"><span class="cbadge cb-y">Years–decades</span></td><td class="compare-cell">Regional</td><td class="compare-cell"><span class="cbadge cb-y">High</span></td><td class="compare-cell"><span class="cbadge cb-y">Partial</span></td></tr>
+      <tr><td class="compare-cell">Nutrient Pollution</td><td class="compare-cell">Agriculture, sewage</td><td class="compare-cell"><span class="cbadge cb-y">Seasonal–decades</span></td><td class="compare-cell">Coastal global</td><td class="compare-cell"><span class="cbadge cb-y">High</span></td><td class="compare-cell"><span class="cbadge cb-g">Recoverable</span></td></tr>
+      <tr><td class="compare-cell">Noise Pollution</td><td class="compare-cell">Shipping, sonar, seismic</td><td class="compare-cell"><span class="cbadge cb-g">Immediate</span></td><td class="compare-cell">Ocean basin-wide</td><td class="compare-cell"><span class="cbadge cb-b">Moderate–high</span></td><td class="compare-cell"><span class="cbadge cb-g">Reversible</span></td></tr>
+      <tr><td class="compare-cell">Ocean Acidification</td><td class="compare-cell">CO₂ absorption</td><td class="compare-cell"><span class="cbadge cb-r">Millennia</span></td><td class="compare-cell">Entire global ocean</td><td class="compare-cell"><span class="cbadge cb-r">Critical</span></td><td class="compare-cell"><span class="cbadge cb-r">Geological timescale</span></td></tr>
+      <tr><td class="compare-cell">Thermal Pollution</td><td class="compare-cell">Power plants, climate</td><td class="compare-cell"><span class="cbadge cb-g">Days–months</span></td><td class="compare-cell">Local–regional</td><td class="compare-cell"><span class="cbadge cb-b">Moderate</span></td><td class="compare-cell"><span class="cbadge cb-g">Reversible</span></td></tr>
+    </table>
+    </div></div>
+    <div class="cb"><h3>🌐 Country Plastic Waste Mismanagement (Tonnes/Year entering ocean)</h3>
+    <div class="chart-legend">
+      <span style="display:flex;align-items:center;gap:4px"><span class="cl-dot" style="background:#ff6b6b"></span>Plastic entering ocean annually (thousand tonnes)</span>
+    </div>
+    <div style="position:relative;height:320px"><canvas id="c-country" role="img" aria-label="Horizontal bar chart of country plastic ocean inputs">Country ocean plastic inputs (thousand tonnes): China 1,320–3,530, Indonesia 480–1,290, Philippines 280–750, Vietnam 240–640, Sri Lanka 240–640, Thailand 150–410, Egypt 85–230, Malaysia 73–200, Nigeria 68–190, Bangladesh 47–130.</canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- ───── INTERACTIVE ───── -->
+<div class="page" id="page-interactive">
+  <div style="max-width:700px;margin:0 auto">
+    <div class="sec-h"><h2>🎮 Interactive Learning</h2><div class="ln"></div></div>
+    <div style="display:flex;gap:8px;margin-bottom:1.5rem">
+      <button class="btn btn-p" id="ibtn-quiz" onclick="iSwitch('quiz')">📝 Quiz (10 Questions)</button>
+      <button class="btn btn-o" id="ibtn-flash" onclick="iSwitch('flash')">🃏 Flashcards (12 Terms)</button>
+      <button class="btn btn-o" id="ibtn-match" onclick="iSwitch('match')">🎯 Match Game</button>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="isec-quiz">
+      <div class="ptrack"><div class="pfill" id="qpfill" style="width:10%"></div></div>
+      <div class="qwrap">
+        <div class="qtext" id="qtxt">Loading...</div>
+        <div class="qopts" id="qopts"></div>
+        <div class="qres" id="qres"></div>
+        <div class="qnav">
+          <span style="font-size:12.5px;color:var(--text3)" id="qcnt">Q1 of 10</span>
+          <button class="btn btn-p" id="qnext" onclick="qNext()" style="display:none">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLASHCARDS -->
+    <div id="isec-flash" style="display:none">
+      <div class="fc-wrap">
+        <div class="flashcard" id="fcard" onclick="fcFlip()">
+          <div class="fc-face fc-front"><div class="fc-label">Term</div><div class="fc-term" id="fcT">Loading</div></div>
+          <div class="fc-face fc-back"><div class="fc-label">Definition</div><div class="fc-def" id="fcD">Loading</div></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:.75rem">
+        <button class="btn btn-o" onclick="fcPrev()">← Prev</button>
+        <div class="fc-dots" id="fcdots"></div>
+        <button class="btn btn-p" onclick="fcNext()">Next →</button>
+      </div>
+      <p style="font-size:12px;color:var(--text3)">Click card to flip • <span id="fcCnt">1 / 12</span></p>
+    </div>
+
+    <!-- MATCH GAME -->
+    <div id="isec-match" style="display:none">
+      <p style="font-size:13px;color:var(--text2);margin-bottom:1rem">Match each term to its correct definition. Click a term, then click its definition.</p>
+      <div id="match-board" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
+      <div style="margin-top:1rem;font-size:13px;color:var(--text3)" id="match-status">Matched: 0 / 6</div>
+      <button class="btn btn-o" onclick="initMatch()" style="margin-top:.75rem">🔄 New Game</button>
+    </div>
+  </div>
+</div>
+
+<!-- ───── GLOSSARY ───── -->
+<div class="page" id="page-glossary">
+  <div style="max-width:900px;margin:0 auto">
+    <div class="sec-h"><h2>📖 Glossary of Key Terms</h2><div class="ln"></div></div>
+    <input class="glos-search" type="text" placeholder="Search terms..." oninput="filterGlossary(this.value)"/>
+    <div class="glos-grid" id="glos-grid"></div>
+  </div>
+</div>
+
+<!-- ───── NEWS ───── -->
+<div class="page" id="page-news">
+  <div style="max-width:760px;margin:0 auto">
+    <div class="sec-h"><h2>📰 Latest News & Updates</h2><div class="ln"></div></div>
+    <div class="nc">
+      <div class="ni"><div class="ni-date">Apr 2024</div><div><div class="ni-tag ni-tag-p">Plastic</div><div class="ni-title">UN Plastics Treaty INC-4 Ends Without Final Agreement</div><div class="ni-body">Ottawa negotiations concluded without consensus on production caps. Key divide: 100+ countries supporting production reduction vs. petrochemical-producing nations seeking waste-management-only scope. INC-5 scheduled for Busan, South Korea.</div></div></div>
+      <div class="ni"><div class="ni-date">Apr 2024</div><div><div class="ni-tag ni-tag-c">Climate</div><div class="ni-title">2024 Sets Record for Coral Bleaching — 73% of GBR Affected</div><div class="ni-body">AIMS monitoring confirms the 2024 bleaching season is the most extensive in GBR history, with unprecedented bleaching across all latitudinal zones including previously resilient deep "refugia" areas.</div></div></div>
+      <div class="ni"><div class="ni-date">Mar 2024</div><div><div class="ni-tag ni-tag-b">Research</div><div class="ni-title">Microplastics Found in Human Arteries Linked to Higher Stroke Risk</div><div class="ni-body">Landmark study in New England Journal of Medicine found patients with carotid artery plaque containing microplastics/nanoplastics had 4.5× higher risk of heart attack, stroke, or death over three years.</div></div></div>
+      <div class="ni"><div class="ni-date">Feb 2024</div><div><div class="ni-tag ni-tag-g">Policy</div><div class="ni-title">EU Nature Restoration Law Passes — Marine Ecosystems Included</div><div class="ni-body">Landmark legislation requires restoration of 30% of degraded EU marine ecosystems by 2030, targeting seagrass beds, salt marshes, and coral habitats. First EU law requiring active restoration rather than mere protection.</div></div></div>
+      <div class="ni"><div class="ni-date">Jan 2024</div><div><div class="ni-tag ni-tag-p">Plastic</div><div class="ni-title">Ocean Cleanup's System 03 Begins Full Operations</div><div class="ni-body">The Ocean Cleanup's new GPGP system, capable of extracting 10× more plastic per deployment than System 002, completed its first operational deployment. Aims to remove 90% of floating ocean plastic by 2040.</div></div></div>
+      <div class="ni"><div class="ni-date">Dec 2023</div><div><div class="ni-tag ni-tag-g">Policy</div><div class="ni-title">BBNJ High Seas Treaty: 84 Countries Sign in First Week</div><div class="ni-body">The treaty protecting marine biodiversity in international waters received record early signatures. Requires 60 ratifications to enter into force — on track for implementation by 2025.</div></div></div>
+      <div class="ni"><div class="ni-date">Nov 2023</div><div><div class="ni-tag ni-tag-o">Oil</div><div class="ni-title">Red Sea Shipping Disruptions Raise Oil Spill Risk</div><div class="ni-body">Escalating maritime conflict in Red Sea diverts tankers via longer routes, increasing transit time and accident risk in ecologically sensitive Indian Ocean and South African coastal zones.</div></div></div>
+      <div class="ni"><div class="ni-date">Oct 2023</div><div><div class="ni-tag ni-tag-b">Research</div><div class="ni-title">WHO Report: Call for Urgent Research on Nanoplastics Health Effects</div><div class="ni-body">WHO review confirms microplastics/nanoplastics are ubiquitous in human tissues but calls for significantly expanded research to determine dose-response relationships and long-term health implications.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ───── ABOUT ───── -->
+<div class="page" id="page-about">
+  <div style="max-width:760px;margin:0 auto">
+    <div class="sec-h"><h2>ℹ️ About SeaWatch & Resources</h2><div class="ln"></div></div>
+    <div class="ab">
+      <h2>About This Platform</h2>
+      <p>SeaWatch is an open educational resource providing comprehensive, scientifically accurate information on marine pollution. Content is built from peer-reviewed literature, UN agency reports (UNEP, FAO, IMO), and authoritative governmental sources. All technical terms are defined in context.</p>
+      <h2>Key Organizations</h2>
+    </div>
+    <div class="cg">
+      <div class="card ic"><div class="ci ci-b">🌐</div><h3>UNEP</h3><p>UN Environment Programme — leads #BeatPlasticPollution and facilitates global plastics treaty negotiations.</p></div>
+      <div class="card ic"><div class="ci ci-t">🌊</div><h3>The Ocean Cleanup</h3><p>Develops GPGP cleanup systems and river Interceptors removing plastic before it reaches the ocean.</p></div>
+      <div class="card ic"><div class="ci ci-g">🐬</div><h3>Ocean Conservancy</h3><p>International Coastal Cleanup coordinates millions of volunteers annually collecting ocean debris data.</p></div>
+      <div class="card ic"><div class="ci ci-pu">🔬</div><h3>WHOI</h3><p>Woods Hole Oceanographic Institution — leading marine chemistry and pollution impact research.</p></div>
+    </div>
+    <div class="ab">
+      <h2>Scientific Data Sources</h2>
+      <ul>
+        <li><strong>Jambeck et al. (2015)</strong> — "Plastic waste inputs from land into the ocean" — Science — the 8–10M tonne estimate</li>
+        <li><strong>GESAMP Reports</strong> — Joint Group of Experts on Scientific Aspects of Marine Environmental Protection</li>
+        <li><strong>IPBES Ocean Assessment</strong> — Biodiversity and Ecosystem Services for Oceans and Coasts</li>
+        <li><strong>UNEP Global Marine Litter Assessment (2021)</strong></li>
+        <li><strong>Roland Geyer et al. (2017)</strong> — "Production, use, and fate of all plastics ever made" — Science Advances</li>
+        <li><strong>NOAA Dead Zone Monitoring Database</strong></li>
+        <li><strong>IUCN Marine Pollution Portals</strong></li>
+        <li><strong>Avio et al. (2024)</strong> — NEJM microplastics in human artery study</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// PROGRESS BAR
+window.addEventListener('scroll',()=>{
+  const d=document.documentElement;
+  document.getElementById('pgfill').style.width=Math.min((d.scrollTop/(d.scrollHeight-d.clientHeight))*100,100)+'%';
+});
+
+// DARK MODE
+function toggleDark(){document.body.classList.toggle('dark')}
+
+// NAVIGATION
+function navTo(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.sb-lnk').forEach(x=>x.classList.remove('active'));
+  const el=document.getElementById('page-'+p);
+  if(el){el.classList.add('active');document.getElementById('mn').scrollTop=0;window.scrollTo(0,0)}
+  document.querySelectorAll('.sb-lnk').forEach(l=>{
+    const oc=l.getAttribute('onclick')||'';
+    if(oc.includes("'"+p+"'")){l.classList.add('active')}
+  });
+  setTimeout(()=>initCharts(p),200);
+}
+
+// SEARCH
+const searchMap={plastic:'types',micro:'types',oil:'causes',chemical:'types',eutrophication:'types',noise:'types',bioaccumulation:'effects',bleaching:'effects','dead zone':'effects','dead zones':'data',human:'effects',cause:'causes',runoff:'causes',industrial:'causes',sewage:'causes',deepwater:'casestudies',garbage:'casestudies',coral:'casestudies',minamata:'casestudies',treaty:'government',unep:'government',policy:'government',marpol:'government',solution:'solutions',cleanup:'solutions',data:'data',statistics:'data',chart:'data',compare:'compare',quiz:'interactive',flash:'interactive',glossary:'glossary',news:'news'};
+function doSearch(v){
+  v=v.toLowerCase().trim();
+  if(!v)return;
+  for(const[k,pg] of Object.entries(searchMap)){if(v.includes(k)){navTo(pg);return}}
+}
+
+// TABS
+function switchTab(group,id,el){
+  document.querySelectorAll('#page-'+group+' .tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('#page-'+group+' .tab-content').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(group+'-'+id).classList.add('active');
+}
+
+// EXPAND
+function xpand(hd){
+  const bd=hd.nextElementSibling;
+  const ch=hd.querySelector('.chev');
+  bd.classList.toggle('open');
+  if(ch)ch.classList.toggle('open');
+}
+
+// SOURCE DIAGRAM
+const srcData={
+  industry:{label:'Industrial Discharge',info:'<strong>Industrial Discharge (21%):</strong> Factories release heavy metals (mercury, cadmium, lead), solvents, acids, and persistent organic pollutants directly into rivers or coastal waters. Textile dyeing accounts for 20% of global toxic water pollution alone. Key sectors: electronics, tanning, paper, petrochemicals, pharmaceuticals.'},
+  agri:{label:'Agriculture',info:'<strong>Agricultural Runoff (32%):</strong> The single largest source of ocean nutrient pollution. Fertilizers (nitrogen & phosphorus), pesticides, and animal waste from intensive farming systems enter waterways via surface runoff and groundwater. Primary driver of <span class="tt" data-t="Oxygen depletion from nutrient excess">eutrophication</span> and coastal dead zones globally.'},
+  sewage:{label:'Sewage',info:'<strong>Sewage Discharge (18%):</strong> Over 80% of global wastewater is discharged without adequate treatment. Urban sewage introduces pathogens, pharmaceuticals, synthetic hormones, and microplastics (from laundry). Developing nations bear the heaviest burden, with direct health consequences for coastal communities.'},
+  shipping:{label:'Maritime Shipping',info:'<strong>Maritime Shipping (12%):</strong> Pollution vectors include bilge water discharge containing oil residues, antifouling paint biocides (copper, zinc, tributyltin), ballast water releasing invasive species, and operational garbage. The 2020 IMO sulphur cap significantly reduced sulphur oxide emissions causing acid deposition.'},
+  urban:{label:'Urban Runoff',info:'<strong>Urban Runoff (11%):</strong> Impervious city surfaces concentrate rainfall into storm drains carrying tire rubber microplastics, motor oil, heavy metals, and litter. Combined sewer overflow events discharge raw sewage during heavy rainfall even in wealthy cities. Road microplastics from tire wear are now among the most significant plastic inputs.'},
+  atmos:{label:'Atmospheric Deposition',info:'<strong>Atmospheric Deposition (6%):</strong> An underappreciated but growing pathway. Microplastics from urban air, mercury from coal combustion, and nitrogen oxides from transport all deposit directly onto ocean surfaces via rainfall and dry deposition. Microplastics have been detected in Arctic sea ice and mid-ocean sites thousands of km from any source.'}
+};
+function selectSrc(node,key){
+  document.querySelectorAll('.src-node').forEach(n=>n.classList.remove('selected'));
+  node.classList.add('selected');
+  document.getElementById('src-info').innerHTML=srcData[key].info;
+}
+
+// IMPACT CALCULATOR
+const habits=[
+  {label:'Carry reusable bags',annual:2400,unit:'plastic bags'},
+  {label:'Use reusable water bottle',annual:156000,unit:'plastic bottles (est.)'},
+  {label:'Avoid plastic straws',annual:36000,unit:'straws'},
+  {label:'Use bar soap/shampoo bar',annual:5800,unit:'plastic bottles'},
+  {label:'Buy loose produce (no wrap)',annual:12000,unit:'plastic wrapping'},
+  {label:'Refuse plastic cutlery',annual:8400,unit:'single-use utensils'}
+];
+const habitWeights={0:5,1:28,2:0.5,3:60,4:2,5:3}; // grams per item
+function buildCalc(){
+  const wrap=document.getElementById('calc-rows');
+  if(!wrap)return;
+  wrap.innerHTML='';
+  habits.forEach((h,i)=>{
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;align-items:center;gap:12px;margin-bottom:10px';
+    row.innerHTML=`<input type="checkbox" id="hab${i}" onchange="calcTotal()" style="width:16px;height:16px;accent-color:var(--teal);flex-shrink:0"><label for="hab${i}" style="font-size:13px;color:var(--text2);flex:1;cursor:pointer">${h.label}</label><span style="font-size:11.5px;color:var(--teal);white-space:nowrap">-${(h.annual*habitWeights[i]/1000).toFixed(1)}kg/yr</span>`;
+    wrap.appendChild(row);
+  });
+}
+function calcTotal(){
+  let total=0;
+  habits.forEach((_,i)=>{
+    const cb=document.getElementById('hab'+i);
+    if(cb&&cb.checked)total+=habits[i].annual*habitWeights[i];
+  });
+  const el=document.getElementById('calc-total');
+  const eq=document.getElementById('calc-equiv');
+  if(el){el.textContent=total<1000?Math.round(total)+'g':(total/1000).toFixed(1)+'kg';}
+  if(eq){
+    if(total===0)eq.textContent='Start selecting habits above to see your impact.';
+    else if(total<500)eq.textContent='Good start! Every gram diverted from landfill or ocean counts.';
+    else if(total<5000)eq.textContent='Equivalent to keeping '+(total/5).toFixed(0)+' plastic bags out of circulation annually.';
+    else eq.textContent='Significant impact! Equivalent to '+(total/28).toFixed(0)+' plastic bottles diverted from waste streams per year.';
+  }
+}
+setTimeout(buildCalc,100);
+
+// GLOSSARY DATA
+const glossTerms=[
+  {t:'Bioaccumulation',d:'Progressive build-up of toxic substances in an organism\'s tissues over time, since absorption exceeds elimination.'},
+  {t:'Biomagnification',d:'Increasing concentration of toxins at each successive level of the food chain — apex predators carry highest burden.'},
+  {t:'Eutrophication',d:'Over-enrichment of water with nutrients causing algal blooms, oxygen depletion, and hypoxic dead zones.'},
+  {t:'Microplastics',d:'Plastic particles smaller than 5mm, derived from larger plastic breakdown or manufactured at micro scale.'},
+  {t:'Nanoplastics',d:'Plastic particles smaller than 1 micrometer that can cross cell membranes and enter tissues and organs.'},
+  {t:'Coral Bleaching',d:'Stress-induced expulsion of symbiotic zooxanthellae algae from coral tissue, turning coral white and risking death.'},
+  {t:'Dead Zone',d:'Hypoxic ocean area where dissolved oxygen falls below 2mg/L — too low to support most aerobic marine life.'},
+  {t:'Ocean Acidification',d:'Reduction in ocean pH caused by absorption of atmospheric CO₂, threatening calcifying organisms like corals and molluscs.'},
+  {t:'POPs',d:'Persistent Organic Pollutants — synthetic chemicals highly resistant to environmental breakdown, accumulating in food chains.'},
+  {t:'Ghost Gear',d:'Abandoned, lost, or discarded fishing equipment that continues passively catching marine life for decades.'},
+  {t:'Runoff',d:'Water flowing across land surfaces carrying dissolved and suspended pollutants into rivers and eventually the ocean.'},
+  {t:'Endocrine Disruptors',d:'Chemicals that mimic or block hormones, disrupting normal reproductive development and function in wildlife and humans.'},
+  {t:'HABs',d:'Harmful Algal Blooms — dense growth events producing toxins that accumulate in shellfish and kill marine life.'},
+  {t:'MARPOL',d:'International Convention for the Prevention of Pollution from Ships — the primary global maritime pollution treaty.'},
+  {t:'Zooxanthellae',d:'Photosynthetic algae living symbiotically within coral tissue, providing up to 90% of coral\'s energy needs.'},
+  {t:'Circular Economy',d:'Economic system eliminating waste by designing for reuse, repair, and recycling rather than linear single-use production.'},
+  {t:'Nurdles',d:'Small pre-production plastic pellets used as raw material in plastic manufacturing — a major and under-reported pollution source.'},
+  {t:'Methylation',d:'Bacterial conversion of inorganic mercury into methylmercury — the highly toxic bioavailable organic form that accumulates in fish.'},
+  {t:'Phytoplankton',d:'Microscopic marine algae forming the base of ocean food webs, producing 50% of Earth\'s oxygen and sequestering carbon.'},
+  {t:'EPR',d:'Extended Producer Responsibility — policy shifting end-of-life waste management responsibility and costs from municipalities to manufacturers.'},
+  {t:'UNCLOS',d:'United Nations Convention on the Law of the Sea — the primary international legal framework governing all uses of oceans.'},
+  {t:'Hypoxia',d:'Condition where dissolved oxygen in water falls critically low, typically defined as below 2mg/L, causing mass marine mortality.'},
+  {t:'Effluent',d:'Treated or untreated liquid waste discharged from industrial processes, sewage treatment plants, or agricultural operations.'},
+  {t:'Oxybenzone',d:'UV-filtering chemical in chemical sunscreens shown to cause coral bleaching and hormonal disruption at very low concentrations.'},
+  {t:'Bioplastics',d:'Plastics derived from biological sources (corn starch, sugarcane, seaweed) rather than petroleum — not all are biodegradable.'},
+  {t:'Algal Bloom',d:'Rapid, dense proliferation of algae in water, often triggered by excess nutrients — may produce toxins or cause oxygen depletion.'},
+  {t:'Biomass',d:'Total mass of living organisms in a given area or ecosystem — pollution often dramatically reduces marine biomass.'},
+  {t:'Calcifying Organisms',d:'Marine organisms forming calcium carbonate shells or skeletons (corals, oysters, pteropods) — most vulnerable to ocean acidification.'},
+  {t:'Benthic',d:'Relating to or occurring at the bottom of a body of water — benthic ecosystems are particularly vulnerable to sedimentation and chemical settling.'},
+  {t:'Pelagic',d:'Relating to the open ocean water column, away from the sea floor — microplastics and chemical pollutants permeate the entire pelagic zone.'}
+];
+function buildGlossary(){
+  const grid=document.getElementById('glos-grid');
+  if(!grid)return;
+  grid.innerHTML='';
+  glossTerms.forEach(g=>{
+    const d=document.createElement('div');
+    d.className='glos-item';
+    d.innerHTML=`<div class="glos-term">${g.t}</div><div class="glos-def">${g.d}</div>`;
+    grid.appendChild(d);
+  });
+}
+function filterGlossary(v){
+  v=v.toLowerCase();
+  document.querySelectorAll('.glos-item').forEach(el=>{
+    const text=el.textContent.toLowerCase();
+    el.classList.toggle('hidden',v&&!text.includes(v));
+  });
+}
+setTimeout(buildGlossary,100);
+
+// CHARTS
+let cinited={};
+function initCharts(p){
+  if(p==='home'&&!cinited.h){cinited.h=true;
+    new Chart(document.getElementById('c-home1'),{type:'line',data:{labels:['1990','1995','2000','2005','2010','2015','2020','2025','2030','2040'],datasets:[{label:'Historical',data:[2.1,3.0,4.8,5.4,6.4,7.6,8.8,null,null,null],borderColor:'#1a7fa8',backgroundColor:'rgba(26,127,168,0.1)',tension:0.4,fill:true,pointRadius:4,borderWidth:2},{label:'Projected (no action)',data:[null,null,null,null,null,null,8.8,10.5,12.8,16],borderColor:'#ff6b6b',backgroundColor:'rgba(255,107,107,0.08)',tension:0.4,fill:true,pointRadius:4,borderWidth:2,borderDash:[6,3]},{label:'With intervention',data:[null,null,null,null,null,null,8.8,7.2,5.4,4.1],borderColor:'#22c55e',backgroundColor:'rgba(34,197,94,0.07)',tension:0.4,fill:true,pointRadius:4,borderWidth:2,borderDash:[4,4]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:'Million Metric Tons'},ticks:{callback:v=>v+'M'}},x:{ticks:{autoSkip:false,maxRotation:0}}}}});
+  }
+  if(p==='data'&&!cinited.d){cinited.d=true;
+    new Chart(document.getElementById('c-acid'),{type:'line',data:{labels:['1850','1900','1950','1970','1990','2000','2010','2020','2050','2100'],datasets:[{label:'Ocean pH',data:[8.21,8.20,8.18,8.15,8.13,8.11,8.10,8.09,null,null],borderColor:'#1a7fa8',backgroundColor:'rgba(26,127,168,0.1)',tension:0.4,fill:true,pointRadius:4,borderWidth:2},{label:'Projected (RCP8.5)',data:[null,null,null,null,null,null,null,8.09,7.92,7.70],borderColor:'#ff6b6b',borderWidth:2,tension:0.4,borderDash:[5,3],pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:7.6,max:8.3,title:{display:true,text:'pH'},ticks:{callback:v=>v.toFixed(2)}},x:{ticks:{autoSkip:false,maxRotation:45}}}}});
+    new Chart(document.getElementById('c-dead'),{type:'bar',data:{labels:['1960','1970','1980','1990','2000','2010','2020'],datasets:[{label:'Dead Zones',data:[42,87,143,195,305,412,504],backgroundColor:['rgba(255,107,107,0.75)','rgba(255,107,107,0.75)','rgba(255,107,107,0.8)','rgba(255,107,107,0.85)','rgba(255,107,107,0.9)','rgba(255,107,107,0.95)','rgba(255,107,107,1)'],borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:'Number of dead zones'}},x:{ticks:{autoSkip:false}}}}});
+    new Chart(document.getElementById('c-fate'),{type:'doughnut',data:{labels:['Landfill 49%','Environment 22%','Incinerated 20%','Recycled 9%'],datasets:[{data:[49,22,20,9],backgroundColor:['#ff6b6b','#ffd166','#1a7fa8','#22c55e'],borderWidth:3,borderColor:'#f0f8ff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},cutout:'58%'}});
+    new Chart(document.getElementById('c-regions'),{type:'bar',data:{labels:['South China Sea','East China Sea','Mediterranean','Caribbean','Gulf of Mexico','N. Atlantic Gyre','Bay of Bengal','Baltic Sea','Indonesian Seas','Gulf of Guinea'],datasets:[{label:'Pollution Index',data:[95,89,83,76,72,68,65,61,58,54],backgroundColor:'rgba(10,191,188,0.75)',borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{title:{display:true,text:'Composite Pollution Index (0–100)'},max:100},y:{ticks:{font:{size:11}}}}}});
+  }
+  if(p==='compare'&&!cinited.c){cinited.c=true;
+    new Chart(document.getElementById('c-country'),{type:'bar',data:{labels:['China','Indonesia','Philippines','Vietnam','Sri Lanka','Thailand','Egypt','Malaysia','Nigeria','Bangladesh'],datasets:[{label:'Plastic entering ocean (thousand tonnes/yr)',data:[2300,890,500,410,430,280,150,135,130,89],backgroundColor:'rgba(255,107,107,0.75)',borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{title:{display:true,text:'Thousand tonnes per year'}},y:{ticks:{font:{size:11}}}}}});
+  }
+}
+setTimeout(()=>initCharts('home'),300);
+
+// QUIZ DATA
+const Qs=[
+  {q:'What is "bioaccumulation"?',opts:['Biodegradation of plastic waste','Build-up of toxic substances in organisms over time','Growth of algae in nutrient-rich water','Chemical neutralization in seawater'],c:1,e:'Bioaccumulation is the progressive build-up of toxins (mercury, PCBs) in tissue faster than they can be metabolized or excreted.'},
+  {q:'Eutrophication is primarily driven by:',opts:['Plastic debris entering rivers','Excess nutrients from agricultural runoff and sewage','Oil spill surface slicks','Underwater sonar noise'],c:1,e:'Eutrophication is caused by excess nitrogen and phosphorus from agricultural fertilizers and sewage, triggering algal blooms and oxygen depletion.'},
+  {q:'What percentage of global wastewater is released without adequate treatment?',opts:['~20%','~40%','~60%','Over 80%'],c:3,e:'Over 80% of global wastewater is discharged without treatment, introducing pathogens, chemicals, and microplastics into waterways.'},
+  {q:'Approximately what percentage of all plastic ever produced has been recycled?',opts:['9%','25%','41%','60%'],c:0,e:'Only about 9% of all plastic ever produced has been recycled. 49% ends in landfill, 22% in the environment, and 20% is incinerated.'},
+  {q:'The Great Pacific Garbage Patch is approximately the size of:',opts:['The United Kingdom','Texas, USA','Three times France','The Indian subcontinent'],c:2,e:'The GPGP covers approximately 1.6 million km² — roughly 3× the area of France — though it is not a solid mass but a concentrated soup of plastics.'},
+  {q:'What causes coral bleaching?',opts:['Plastic ingestion by corals','Corals expelling their symbiotic algae due to thermal or chemical stress','Heavy metal accumulation in coral tissue','Nutrient-driven sediment covering reefs'],c:1,e:'Stress causes corals to expel zooxanthellae — the symbiotic algae providing 90% of their energy. The coral turns white (bleaches) and dies if stress continues.'},
+  {q:'Ocean acidification is caused by oceans absorbing:',opts:['Agricultural nitrous oxide','Atmospheric CO₂','Sulphur dioxide from shipping','Methane from seabed decomposition'],c:1,e:'Oceans absorb ~30% of human CO₂ emissions (~22M tonnes/day). CO₂ + H₂O forms carbonic acid, lowering ocean pH — a 26% increase in acidity since pre-industrial times.'},
+  {q:'Which of these is NOT a source of microplastics?',opts:['Synthetic textile washing','Tire wear particles from road runoff','Microbeads in personal care products','Seaweed-based packaging'],c:3,e:'Seaweed packaging is a sustainable, biodegradable alternative to plastic. The others are all significant primary microplastic sources.'},
+  {q:'Methylmercury is particularly dangerous because it:',opts:['Dissolves all plastics in seawater','Crosses the blood-brain barrier and accumulates in nervous tissue','Causes immediate bleaching of coral','Destroys ozone above oceans'],c:1,e:'Methylmercury is a potent neurotoxin that readily crosses the blood-brain barrier and placenta. Prenatal exposure causes measurable neurological damage even at low doses.'},
+  {q:'The 2023 BBNJ High Seas Treaty aims to:',opts:['Ban all deep-sea fishing','Protect marine biodiversity in areas beyond national jurisdiction — 60% of the ocean','Replace UNCLOS entirely','Impose production limits on single-use plastics'],c:1,e:'The BBNJ (Biodiversity Beyond National Jurisdiction) Agreement establishes marine protected areas in international waters, supporting the 30×30 goal of protecting 30% of oceans by 2030.'}
+];
+let qCur=0,qScore=0,qDone=false;
+function qLoad(){
+  const q=Qs[qCur];
+  document.getElementById('qtxt').textContent=`Q${qCur+1}: ${q.q}`;
+  document.getElementById('qcnt').textContent=`Q${qCur+1} of ${Qs.length} | Score: ${qScore}`;
+  document.getElementById('qpfill').style.width=((qCur/Qs.length)*100)+'%';
+  const oo=document.getElementById('qopts');oo.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');b.className='quiz-opt';b.textContent=o;
+    b.onclick=()=>qAnswer(i);oo.appendChild(b);
+  });
+  document.getElementById('qres').style.display='none';
+  document.getElementById('qnext').style.display='none';
+  qDone=false;
+}
+function qAnswer(i){
+  if(qDone)return;qDone=true;
+  const q=Qs[qCur];
+  const opts=document.querySelectorAll('.quiz-opt');
+  opts[q.c].classList.add('correct');
+  if(i!==q.c)opts[i].classList.add('wrong');else qScore++;
+  const r=document.getElementById('qres');
+  r.textContent=(i===q.c?'✓ Correct! ':'✗ Not quite. ')+q.e;
+  r.style.display='block';
+  document.getElementById('qnext').style.display='block';
+}
+function qNext(){
+  qCur++;
+  if(qCur>=Qs.length){
+    const pct=Math.round((qScore/Qs.length)*100);
+    document.getElementById('qtxt').innerHTML=`<span style="font-family:'Playfair Display',serif;font-size:32px;color:var(--teal)">${qScore}/${Qs.length}</span><br><span style="font-weight:400;font-size:15px">${pct>=80?'Excellent work! 🎉':pct>=60?'Good effort! 📚':'Keep studying! 🌊'}</span>`;
+    document.getElementById('qopts').innerHTML='';document.getElementById('qres').style.display='none';
+    document.getElementById('qpfill').style.width='100%';
+    document.getElementById('qcnt').textContent=`Final Score: ${qScore}/${Qs.length} (${pct}%)`;
+    const nb=document.getElementById('qnext');nb.textContent='🔄 Restart Quiz';nb.style.display='block';
+    nb.onclick=()=>{qCur=0;qScore=0;nb.textContent='Next →';nb.onclick=qNext;qLoad()};
+    return;
+  }
+  qLoad();
+}
+qLoad();
+
+// FLASHCARDS
+const FC=[
+  {t:'Bioaccumulation',d:'Progressive build-up of toxic substances in tissues over time — absorbed faster than eliminated.'},
+  {t:'Eutrophication',d:'Over-enrichment with nutrients → algal blooms → oxygen depletion → hypoxic dead zones.'},
+  {t:'Microplastics',d:'Plastic particles < 5mm. Found everywhere from Arctic ice to deep ocean trenches to human blood.'},
+  {t:'Coral Bleaching',d:'Stress-induced expulsion of zooxanthellae algae from coral tissue, turning it white and risking death.'},
+  {t:'Biomagnification',d:'Toxin concentration amplifies at each food chain level — apex predators carry millions× ambient concentration.'},
+  {t:'Dead Zone',d:'Hypoxic ocean area (O₂ < 2mg/L) where most marine life cannot survive. 500+ worldwide.'},
+  {t:'Ocean Acidification',d:'pH reduction from CO₂ absorption. pH fell from 8.21 to 8.10 since 1850 — 26% more acidic.'},
+  {t:'Ghost Gear',d:'Abandoned fishing equipment still trapping and killing marine life for decades after abandonment.'},
+  {t:'POPs',d:'Persistent Organic Pollutants — resist breakdown, accumulate in fat tissue, biomagnify through food chains.'},
+  {t:'Circular Economy',d:'Eliminate waste by designing for reuse, repair, recycling — close the loop on material flows.'},
+  {t:'Nanoplastics',d:'Plastic particles < 1μm. Can cross cell membranes, enter bloodstream, accumulate in organs and tissues.'},
+  {t:'Endocrine Disruptors',d:'Chemicals that mimic or block hormones, disrupting reproductive development in wildlife and humans.'}
+];
+let fcCur=0,fcFlipped=false;
+function fcLoad(){
+  document.getElementById('fcT').textContent=FC[fcCur].t;
+  document.getElementById('fcD').textContent=FC[fcCur].d;
+  document.getElementById('fcCnt').textContent=`${fcCur+1} / ${FC.length}`;
+  document.getElementById('fcard').classList.remove('flipped');fcFlipped=false;
+  const dots=document.getElementById('fcdots');dots.innerHTML='';
+  FC.forEach((_,i)=>{const d=document.createElement('div');d.className='fc-dot'+(i===fcCur?' active':'');dots.appendChild(d)});
+}
+function fcFlip(){document.getElementById('fcard').classList.toggle('flipped');fcFlipped=!fcFlipped}
+function fcNext(){fcCur=(fcCur+1)%FC.length;fcLoad()}
+function fcPrev(){fcCur=(fcCur-1+FC.length)%FC.length;fcLoad()}
+fcLoad();
+
+// MATCH GAME
+const matchPairs=[
+  {t:'Eutrophication',d:'Nutrient overload → oxygen depletion'},
+  {t:'Bioaccumulation',d:'Toxins build up in organism tissues'},
+  {t:'Coral Bleaching',d:'Corals expel zooxanthellae algae'},
+  {t:'Dead Zone',d:'Area with too little oxygen for life'},
+  {t:'Microplastics',d:'Plastic particles smaller than 5mm'},
+  {t:'Ghost Gear',d:'Abandoned fishing nets keep killing'}
+];
+let matchSel=null,matchSolved=0;
+function initMatch(){
+  matchSel=null;matchSolved=0;
+  document.getElementById('match-status').textContent='Matched: 0 / 6';
+  const board=document.getElementById('match-board');board.innerHTML='';
+  const terms=[...matchPairs.map(p=>({text:p.t,type:'term',id:matchPairs.indexOf(p)}))];
+  const defs=[...matchPairs.map(p=>({text:p.d,type:'def',id:matchPairs.indexOf(p)}))];
+  const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const left=shuffle(terms);const right=shuffle(defs);
+  const allItems=[...left.map((x,i)=>({...x,col:0,row:i})),...right.map((x,i)=>({...x,col:1,row:i}))];
+  // 2-col grid: left column = terms, right = defs
+  const leftCol=document.createElement('div');leftCol.style.cssText='display:flex;flex-direction:column;gap:8px';
+  const rightCol=document.createElement('div');rightCol.style.cssText='display:flex;flex-direction:column;gap:8px';
+  board.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:12px';
+  left.forEach((item,i)=>{
+    const el=document.createElement('div');
+    el.style.cssText='padding:9px 12px;border:1.5px solid rgba(10,191,188,0.22);border-radius:8px;font-size:12.5px;cursor:pointer;background:var(--card);color:var(--text2);transition:all .16s;line-height:1.4';
+    el.textContent=item.text;el.dataset.type='term';el.dataset.id=item.id;
+    el.addEventListener('click',()=>matchClick(el));board.appendChild(el);
+    if(i<right.length){
+      const er=document.createElement('div');
+      er.style.cssText=el.style.cssText;er.textContent=right[i].text;er.dataset.type='def';er.dataset.id=right[i].id;
+      er.addEventListener('click',()=>matchClick(er));board.appendChild(er);
+    }
+  });
+}
+function matchClick(el){
+  if(el.dataset.solved)return;
+  if(!matchSel){
+    matchSel=el;el.style.borderColor='var(--teal)';el.style.background='rgba(10,191,188,0.08)';
+  } else {
+    if(matchSel===el){matchSel.style.borderColor='rgba(10,191,188,0.22)';matchSel.style.background='var(--card)';matchSel=null;return}
+    if(matchSel.dataset.id===el.dataset.id&&matchSel.dataset.type!==el.dataset.type){
+      [matchSel,el].forEach(x=>{x.style.borderColor='rgba(34,197,94,0.5)';x.style.background='rgba(34,197,94,0.1)';x.dataset.solved='1';x.style.color='#166534'});
+      matchSolved++;document.getElementById('match-status').textContent=`Matched: ${matchSolved} / 6${matchSolved===6?' — Perfect! 🎉':''}`;
+    } else {
+      [matchSel,el].forEach(x=>{x.style.borderColor='rgba(255,107,107,0.5)';x.style.background='rgba(255,107,107,0.07)'});
+      const ms=matchSel;
+      setTimeout(()=>{[ms,el].forEach(x=>{if(!x.dataset.solved){x.style.borderColor='rgba(10,191,188,0.22)';x.style.background='var(--card)'}})},700);
+    }
+    matchSel=null;
+  }
+}
+initMatch();
+
+// INTERACTIVE SWITCH
+function iSwitch(mode){
+  ['quiz','flash','match'].forEach(m=>{
+    document.getElementById('isec-'+m).style.display=m===mode?'block':'none';
+    document.getElementById('ibtn-'+m).className=m===mode?'btn btn-p':'btn btn-o';
+  });
+}
+</script>
+</body>
+</html>
